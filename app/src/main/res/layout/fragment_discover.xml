@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.example.nfdb.discover.DiscoverViewModel" />
+    </data>
+
+    <LinearLayout
+        style="@style/Layout_NFDB_Style"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="6dp">
+
+            <LinearLayout
+                android:id="@+id/layoutScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/discoverMovie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#292828"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="6dp"
+                        android:text="@string/discover_movie_text_title" />
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/discover_movie_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="true"
+                        android:orientation="horizontal"
+                        android:scrollbars="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:listDataMovie="@{viewModel.propertiesDiscoverMovies.results}"
+                        app:spanCount="1"
+                        tools:itemCount="20"
+                        tools:listitem="@layout/grid_view_movie" />
+
+                    <Button
+                        android:id="@+id/seeAll_discover_movie_button"
+                        style="@style/Button.Yellow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="6dp"
+                        android:text="@string/see_all_text_button"
+                        android:onClick="@{() -> viewModel.navigateToSeeAllMovieDiscover()}"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/popularMovie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="#292828"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="6dp"
+                        android:text="@string/popular_movie_text_title" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/popular_movie_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="true"
+                        android:orientation="horizontal"
+                        android:scrollbars="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:listDataMovie="@{viewModel.propertiesPopularMovies.results}"
+                        app:spanCount="1"
+                        tools:itemCount="20"
+                        tools:listitem="@layout/grid_view_movie" />
+
+                    <Button
+                        android:id="@+id/seeAll_popular_movie_button"
+                        style="@style/Button.Yellow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="6dp"
+                        android:text="@string/see_all_text_button"
+                        android:onClick="@{() -> viewModel.navigateToSeeAllMoviePopular()}"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/topRatedMovie"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="#292828"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="6dp"
+                        android:text="@string/most_rated_movie_text_title" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/topRated_movie_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="true"
+                        android:orientation="horizontal"
+                        android:scrollbars="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:listDataMovie="@{viewModel.propertiesTopRatedMovies.results}"
+                        app:spanCount="1"
+                        tools:itemCount="20"
+                        tools:listitem="@layout/grid_view_movie" />
+
+                    <Button
+                        android:id="@+id/seeAllTopRated"
+                        style="@style/Button.Yellow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="6dp"
+                        android:text="@string/see_all_text_button"
+                        android:onClick="@{() -> viewModel.navigateToSeeAllTopRatedMovie()}"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/popularActor"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="#292828"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="6dp"
+                        android:text="@string/popular_actors_text_title" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/popular_actor_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="true"
+                        android:orientation="horizontal"
+                        android:scrollbars="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:listDataCast="@{viewModel.propertiesPopularActor.results}"
+                        app:spanCount="1"
+                        tools:itemCount="20"
+                        tools:listitem="@layout/grid_view_actor" />
+
+                    <Button
+                        android:id="@+id/seeAllPopularActor"
+                        style="@style/Button.Yellow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="6dp"
+                        android:text="@string/see_all_text_button"
+                        android:onClick="@{() -> viewModel.navigateToSeeAllPopularActors()}"/>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+</layout>

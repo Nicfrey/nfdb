@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.example.nfdb.detail.person.DetailPersonViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Layout_NFDB_Style"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="6dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    app:imageUrl="@{viewModel.propertiesPerson.profilePath}"
+                    android:contentDescription="@{viewModel.propertiesPerson.name}" />
+
+                <TextView
+                    android:id="@+id/personName"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@{viewModel.propertiesPerson.name}"
+                    android:textAlignment="center" />
+
+                <TextView
+                    android:id="@+id/biographyPerson"
+                    style="@style/Text_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:text="@{viewModel.propertiesPerson.biography}" />
+
+                <TextView
+                    android:id="@+id/birthdayPerson"
+                    style="@style/Text_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:birthday="@{viewModel.propertiesPerson.birthday}" />
+
+                <TextView
+                    android:id="@+id/deathPerson"
+                    style="@style/Text_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:deathday="@{viewModel.propertiesPerson.deathday}" />
+
+                <TextView
+                    android:id="@+id/appear_in_text"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/appears_in_title_text" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/movie_appearing_recycler_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="true"
+                    android:orientation="horizontal"
+                    android:scrollbars="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:spanCount="1"
+                    app:listDataMovie="@{viewModel.propertiesCreditMoviePerson.cast}"
+                    tools:itemCount="30"
+                    tools:listitem="@layout/grid_view_movie" >
+
+                </androidx.recyclerview.widget.RecyclerView>
+
+                <TextView
+                    android:id="@+id/participate_in_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text_Title_Style"
+                    android:text="@string/take_part_in_title_text" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/movie_participate_recycler_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="true"
+                    android:orientation="horizontal"
+                    android:scrollbars="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:spanCount="1"
+                    app:listDataMovie="@{viewModel.propertiesCreditMoviePerson.crew}"
+                    tools:itemCount="30"
+                    tools:listitem="@layout/grid_view_movie" />
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

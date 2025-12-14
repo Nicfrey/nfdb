@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.example.nfdb.homemade.create.HomemadeCreateViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Layout_NFDB_Style"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+
+                <TextView
+                    android:id="@+id/title_homemade_create"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/homemade_create_title" />
+
+                <ImageButton
+                    android:id="@+id/imageHomemade"
+                    android:layout_width="match_parent"
+                    android:layout_height="226dp"
+                    android:contentDescription="@string/description_image_homemade"
+                    android:src="@drawable/ic_add"
+                    android:onClick="@{() -> viewModel.selectPicturesGallery()}"/>
+
+                <TextView
+                    android:id="@+id/title_name"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/name_movie_text" />
+
+                <EditText
+                    android:id="@+id/nameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:autofillHints="name"
+                    android:background="@color/white"
+                    android:ems="10"
+                    android:hint="@string/name_movie_text"
+                    android:inputType="text" />
+
+                <TextView
+                    android:id="@+id/title_author"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/author_movie_text" />
+
+                <EditText
+                    android:id="@+id/authorEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:autofillHints="name"
+                    android:background="@color/white"
+                    android:ems="10"
+                    android:hint="@string/author_movie_text"
+                    android:inputType="text" />
+
+                <TextView
+                    android:id="@+id/title_overview"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/overview_movie_text" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/overviewEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:ems="10"
+                        android:hint="@string/overview_movie_text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:paddingTop="16dp">
+
+                    <Button
+                        android:id="@+id/save_button"
+                        style="@style/Button.Yellow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/save_button_text"
+                        android:onClick="@{() -> viewModel.saveDataToTable(nameEditText,authorEditText,overviewEditText, imageHomemade)}"/>
+
+                    <Button
+                        android:id="@+id/cancel_button"
+                        style="@style/Button.Yellow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/cancel_button_text"
+                        android:onClick="@{() -> viewModel.onCancel()}"/>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

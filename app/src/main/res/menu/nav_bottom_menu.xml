@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/discoverFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_home_page"
+        android:title="@string/home_text_menu" />
+
+    <item
+        android:id="@+id/homemadeFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_add"
+        android:title="@string/creation_movie_text_menu" />
+    <item
+        android:id="@+id/searchMovieFragment"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="@string/movie_text_menu" />
+
+    <item
+        android:id="@+id/searchActorFragment"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="@string/person_text_menu" />
+    <item
+        android:id="@+id/accountFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_account"
+        android:title="@string/account_text_menu" />
+</menu>

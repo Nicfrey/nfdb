@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/titleFragment">
+
+    <fragment
+        android:id="@+id/titleFragment"
+        android:name="com.example.nfdb.title.TitleFragment"
+        android:label="TitleFragment" >
+        <action
+            android:id="@+id/action_titleFragment_to_discoverFragment"
+            app:destination="@id/discoverFragment"
+            app:popUpTo="@id/discoverFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/discoverFragment"
+        android:name="com.example.nfdb.discover.DiscoverFragment"
+        android:label="DiscoverFragment" >
+        <action
+            android:id="@+id/action_discover_to_detailMovie"
+            app:destination="@id/detailMovieFragment"
+            app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_discover_to_detailPerson"
+            app:destination="@id/detailPersonFragment" />
+        <action
+            android:id="@+id/action_discover_to_seeAllMovie"
+            app:destination="@id/seeAllMovieFragment" />
+        <action
+            android:id="@+id/action_discover_to_seeAllActor"
+            app:destination="@id/seeAllActorFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detailMovieFragment"
+        android:name="com.example.nfdb.detail.movie.DetailMovieFragment"
+        android:label="DetailMovieFragment" >
+        <argument
+            android:name="movieId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_detailMovie_self"
+            app:destination="@id/detailMovieFragment" />
+        <action
+            android:id="@+id/action_detailMovie_to_detailPerson"
+            app:destination="@id/detailPersonFragment"
+            app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_detailMovie_to_detailCast"
+            app:destination="@id/detailCreditsFragment" />
+        <action
+            android:id="@+id/action_detailMovie_to_seeAllMovie"
+            app:destination="@id/seeAllMovieFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detailPersonFragment"
+        android:name="com.example.nfdb.detail.person.DetailPersonFragment"
+        android:label="DetailPersonFragment" >
+        <argument
+            android:name="personId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_detailPerson_to_detailMovie"
+            app:destination="@id/detailMovieFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detailCreditsFragment"
+        android:name="com.example.nfdb.detail.credits.DetailCreditsFragment"
+        android:label="DetailCreditsFragment">
+        <argument
+            android:name="detailCrewProperty"
+            app:argType="com.example.nfdb.network.detail.DetailCastProperty" />
+        <action
+            android:id="@+id/action_detailCrew_to_detailPerson"
+            app:destination="@id/detailPersonFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/seeAllMovieFragment"
+        android:name="com.example.nfdb.seeAll.movie.SeeAllMovieFragment"
+        android:label="SeeAllMovieFragment" >
+        <argument
+            android:name="movieProperty"
+            app:argType="com.example.nfdb.network.DiscoverMovieProperty" />
+        <action
+            android:id="@+id/action_seeAllMovie_to_detailMovie"
+            app:destination="@id/detailMovieFragment" />
+        <argument
+            android:name="movieType"
+            app:argType="com.example.nfdb.network.MovieType" />
+        <argument
+            android:name="recommendationMovieId"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="accountId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+    <fragment
+        android:id="@+id/seeAllActorFragment"
+        android:name="com.example.nfdb.seeAll.actor.SeeAllActorFragment"
+        android:label="SeeAllActorFragment" >
+        <action
+            android:id="@+id/action_seeAllActor_to_detailPerson"
+            app:destination="@id/detailPersonFragment" />
+        <argument
+            android:name="actorsProperty"
+            app:argType="com.example.nfdb.network.DiscoverActorProperty" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchActorFragment"
+        android:name="com.example.nfdb.search.person.SearchPersonFragment"
+        android:label="fragment_search_actor"
+        tools:layout="@layout/fragment_search_person" >
+        <action
+            android:id="@+id/action_searchActor_to_detailPerson"
+            app:destination="@id/detailPersonFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchMovieFragment"
+        android:name="com.example.nfdb.search.movie.SearchMovieFragment"
+        android:label="SearchMovieFragment" >
+        <action
+            android:id="@+id/action_searchMovie_to_detailMovie"
+            app:destination="@id/detailMovieFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/accountFragment"
+        android:name="com.example.nfdb.account.AccountFragment"
+        android:label="AccountFragment" >
+        <action
+            android:id="@+id/action_account_to_title"
+            app:destination="@id/titleFragment" />
+        <action
+            android:id="@+id/action_account_to_seeAllMovie"
+            app:destination="@id/seeAllMovieFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/homemadeFragment"
+        android:name="com.example.nfdb.homemade.HomemadeFragment"
+        android:label="HomemadeFragment" >
+        <action
+            android:id="@+id/action_homemade_to_homemadeCreate"
+            app:destination="@id/homemadeCreateFragment" />
+        <action
+            android:id="@+id/action_homemade_to_homemadeDetail"
+            app:destination="@id/homemadeDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/homemadeCreateFragment"
+        android:name="com.example.nfdb.homemade.create.HomemadeCreateFragment"
+        android:label="fragment_homemade_create"
+        tools:layout="@layout/fragment_homemade_create" >
+        <action
+            android:id="@+id/action_homemadeCreateFragment_to_homemadeFragment"
+            app:destination="@id/homemadeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/homemadeDetailFragment"
+        android:name="com.example.nfdb.homemade.detail.HomemadeDetailFragment"
+        android:label="fragment_homemade_detail"
+        tools:layout="@layout/fragment_homemade_detail" >
+        <action
+            android:id="@+id/action_homemadeDetail_to_homemade"
+            app:destination="@id/homemadeFragment"
+            app:popUpTo="@id/homemadeDetailFragment" />
+        <argument
+            android:name="propertyHomemade"
+            app:argType="com.example.nfdb.database.HomemadeMovie" />
+    </fragment>
+</navigation>

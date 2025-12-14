@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="5dp">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.example.nfdb.detail.movie.DetailMovieViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Layout_NFDB_Style"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ScrollView
+            android:id="@+id/scroll_detail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="6dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    app:imageUrl="@{viewModel.propertiesMovie.posterPath}"
+                    android:contentDescription="@{viewModel.propertiesMovie.title}" />
+
+                <TextView
+                    android:id="@+id/movieTitle"
+                    style="@style/Text_Title_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@{viewModel.propertiesMovie.title}"
+                    android:text="@{viewModel.propertiesMovie.title}"
+                    android:textAlignment="center"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/descriptionMovie"
+                    style="@style/Text_Style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@{viewModel.propertiesMovie.description}" />
+
+                <Button
+                    android:id="@+id/add_favorite_button"
+                    style="@style/Button.Yellow"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/add_favorite_text_button"
+                    android:onClick="@{() -> viewModel.addToFavorite()}"/>
+
+                <Button
+                    android:id="@+id/add_watchlist_movie_button"
+                    style="@style/Button.Yellow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_watchlist_text_button"
+                    android:onClick="@{() -> viewModel.addToWatchlistMovie()}"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:id="@+id/rateMovie"
+                        style="@style/Text_Style"
+                        android:layout_width="128dp"
+                        android:layout_height="match_parent"
+                        android:padding="15dp"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        app:doubleText="@{viewModel.propertiesMovie.voteAverage}" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <Button
+                            android:id="@+id/rate_button"
+                            style="@style/Button.Yellow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/rate_movie_text_button"
+                            android:onClick="@{() -> viewModel.rateMovie()}"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/distributionLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/titleDistribution"
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/distribution_title_text" />
+
+                    <TextView
+                        android:id="@+id/actorsTitle"
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/actors_title_text" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/actor_recycler_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:scrollbars="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:listDataCast="@{viewModel.propertiesCasts.cast}"
+                        app:spanCount="1"
+                        tools:itemCount="60"
+                        tools:listitem="@layout/grid_view_actor" />
+
+                    <TextView
+                        android:id="@+id/directorTitle"
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/directors_title_text" />
+
+                    <TextView
+                        android:id="@+id/directorContent"
+                        style="@style/Text_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:listDirector="@{viewModel.propertiesCasts.crew}" />
+
+                    <TextView
+                        android:id="@+id/writersTitle"
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/writers_title_text" />
+
+                    <TextView
+                        android:id="@+id/writersContent"
+                        style="@style/Text_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        app:listWriting="@{viewModel.propertiesCasts.crew}" />
+
+                    <Button
+                        android:id="@+id/allTeamButton"
+                        style="@style/Button.Yellow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="@string/all_team_text_button"
+                        android:onClick="@{() -> viewModel.navigateToSeeDetailCredits()}"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/recommandationLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/recommandationTitle"
+                        style="@style/Text_Title_Style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recommendation_text_title" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/movie_recycler_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="true"
+                        android:orientation="horizontal"
+                        android:padding="5dp"
+                        android:scrollbars="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:listDataMovie="@{viewModel.propertiesRecommendation.results}"
+                        app:spanCount="1"
+                        tools:itemCount="20"
+                        tools:listitem="@layout/grid_view_movie">
+
+                    </androidx.recyclerview.widget.RecyclerView>
+
+                    <Button
+                        android:id="@+id/seeAll_recommendation_button"
+                        style="@style/Button.Yellow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="@string/see_all_text_button"
+                        android:onClick="@{() -> viewModel.navigateToSeeAllRecommendation()}"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
